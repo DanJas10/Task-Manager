@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Task Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-mark">✓</div>
+      <h1>TaskFlow</h1>
+      <p class="muted">Organize your work. Stay on track.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-mode="login">Login</button>
+        <button class="auth-tab" data-mode="register">Register</button>
+      </div>
+
+      <form id="authForm">
+        <div id="nameGroup" class="field hidden">
+          <label for="name">Full name</label>
+          <input id="name" type="text" placeholder="Your name">
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Minimum 6 characters" required>
+        </div>
+
+        <button class="primary-btn full" type="submit" id="authSubmit">Login</button>
+      </form>
+
+      <p class="auth-note">Your tasks are private to your account.</p>
+    </div>
+  </section>
+
+  <section id="appScreen" class="app-screen hidden">
+    <aside class="sidebar">
+      <div class="logo"><span>✓</span> TaskFlow</div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active">▦ <span>My Tasks</span></button>
+      <button class="nav-item" id="logoutBtn">↪ <span>Logout</span></button>
+      <div class="sidebar-footer">
+        <div class="avatar" id="sidebarAvatar">U</div>
+        <div>
+          <strong id="sidebarName">User</strong>
+          <small id="sidebarEmail">user@example.com</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">OVERVIEW</p>
+          <h2>My Tasks</h2>
+        </div>
+        <button class="primary-btn" id="addTaskBtn">＋ Add Task</button>
+      </header>
+
+      <section class="stats">
+        <div class="stat-card"><span>Total Tasks</span><strong id="totalCount">0</strong><i>▦</i></div>
+        <div class="stat-card"><span>To Do</span><strong id="todoCount">0</strong><i>○</i></div>
+        <div class="stat-card"><span>In Progress</span><strong id="progressCount">0</strong><i>◐</i></div>
+        <div class="stat-card"><span>Completed</span><strong id="completedCount">0</strong><i>✓</i></div>
+      </section>
+
+      <section class="toolbar">
+        <div class="search-box">⌕ <input id="searchInput" placeholder="Search tasks..."></div>
+        <select id="statusFilter">
+          <option value="All">All statuses</option>
+          <option value="To Do">To Do</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </section>
+
+      <section id="taskList" class="task-list"></section>
+
+      <div id="emptyState" class="empty hidden">
+        <div>✓</div>
+        <h3>No tasks found</h3>
+        <p>Create your first task or change the current filter.</p>
+        <button class="primary-btn" id="emptyAddBtn">Add a Task</button>
+      </div>
+    </main>
+  </section>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">TASK</p>
+          <h3 id="modalTitle">Create a task</h3>
+        </div>
+        <button class="icon-btn" id="closeModal">×</button>
+      </div>
+
+      <form id="taskForm">
+        <input type="hidden" id="taskId">
+
+        <div class="field">
+          <label for="taskTitle">Title</label>
+          <input id="taskTitle" required maxlength="100" placeholder="e.g. Complete project documentation">
+        </div>
+
+        <div class="field">
+          <label for="taskDescription">Description</label>
+          <textarea id="taskDescription" rows="4" maxlength="500" placeholder="Add some details..."></textarea>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority">
+              <option>Low</option>
+              <option selected>Medium</option>
+              <option>High</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="taskStatus">Status</label>
+            <select id="taskStatus">
+              <option selected>To Do</option>
+              <option>In Progress</option>
+              <option>Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="taskDueDate">Due date</label>
+          <input id="taskDueDate" type="date">
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="cancelModal">Cancel</button>
+          <button type="submit" class="primary-btn">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
